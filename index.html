@@ -7,10 +7,10 @@
 </head>
 <body>
     <div id="container">
-
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" controls></audio>
     </div>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
+    
     <canvas id="canvas" width="800" height="300"></canvas>
     
 
@@ -40,7 +40,7 @@
                 source.connect(analyzer); // connect analyzer to the audio 
                 analyzer.connect(audioCtx.destination); // send to your speakers
 
-                analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
+                analyzer.fftSize = 64; // scary fast fourier transform, the math that lets this happen
                 analyzer.smoothingTimeConstant = 0.9;
                 data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
