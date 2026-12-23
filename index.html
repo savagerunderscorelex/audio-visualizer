@@ -13,8 +13,10 @@
             <input type="file" id="file" accept="audio/*">
             <audio id="audio" controls></audio> 
         </div>
-        <h1 id="titled"></h1>
+        <h1 class="title"></h1>
+        
     </div>
+    <p id="file-writer">You don't have an audio uploaded rn...</p>
 
     
     
@@ -23,24 +25,26 @@
 
 <script>
 
-var titled = document.getElementById("titled");
+var titled = document.querySelector(".title");
+var audioPlaying = document.getElementById("file-writer");
 var text = "Audio Visualizer";
-var i;
+var i = 0;
 
-var speed = 500;
+var speed = 200;
 
-function typeWriter() {
+function addTitle() {
     if (i < text.length) {
         titled.innerHTML += text.charAt(i);
-        i +=1;
+        i++;
         
-        setTimeout(typeWriter, speed);
+        setTimeout(addTitle, speed);
         
-    }
-}
+    };
+};
 
-window.onload = typeWriter;
+window.onload = addTitle;
 
+var fileName = "";
 
 const file = document.getElementById("file"); // file uploader
 const audio = document.getElementById("audio"); // you play audio through this
@@ -51,6 +55,8 @@ file.onchange = () => { // makes the function run whenever you upload a file
     if (!file.files.length) return; // only run if a file was selected
 
     audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+    fileName = file.files[0].name;
+
 };
 
 let audioCtx; // lets us interact with the browser's audio
@@ -74,8 +80,15 @@ audio.onplay = () => { // upon playing the song
         draw();
     }
 
+    audioPlaying.innerHTML = "Currently Playing: " + fileName;
+
     audioCtx.resume();
 };
+
+audio.onpause = () => {
+    audioPlaying.innerHTML = "Paused: " + fileName;
+
+}
 
 function draw() { // define a function called 'draw'
     analyzer.getByteFrequencyData(data);
