@@ -7,11 +7,18 @@
 </head>
 <body>
     <div id="container">
-        <input type="file" id="file" accept="audio/*">
-        <audio id="audio" controls></audio>
+        
+        <div id="audio-box">
+           <p>Upload an audio file to see it in the audio visualizer!</p>
+            <input type="file" id="file" accept="audio/*">
+            <audio id="audio" controls></audio> 
+        </div>
+        <h1 id="title"></h1>
     </div>
+
     
-    <canvas id="canvas" width="800" height="300"></canvas>
+    
+    <canvas id="canvas" width="800" height="325"></canvas>
     
 
     <script>
@@ -73,6 +80,25 @@
 
             requestAnimationFrame(draw);
         }
+
+        let title = document.getElementById("title");
+        let text = "Audio Visualizer";
+        let i;
+
+        function addLetters(){
+            for (i = 0; i < text.length; i++){
+                setTimeout(() => {
+                    title.innerHTML += text.charAt(i);
+
+                }, 1);
+            }
+        }
+
+        window.onload = addLetters();
+        
+  
+        
+        
     
     
     
