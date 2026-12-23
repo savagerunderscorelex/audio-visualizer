@@ -2,9 +2,7 @@
 
 ## Overview
 
-This an audio visualizer made with HTML, CSS, and Javascript for Hack Club's Advent challenge (Day 7).
-
-I made the theme of the website with contrasting colors and a video-game like theme.
+This an audio visualizer made with HTML, CSS, and Javascript for Hack Club's Advent challenge (Day 7). The theme of this site is inspired by the Rainbow Road Mario Kart map.
 
 ![Project Image](image.png)
 
